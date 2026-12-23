@@ -75,7 +75,12 @@ Published Fabric Ontology item  → Explorer / Power BI / Real-Time Dashboards
    Enumerates lakehouse tables and emits a normalized `metadata.json`
    (catalog, schema, table, table-description, columns[name, type, nullable, comment], candidate keys, FK hints).
    - Source A: Fabric Spark on the mirrored lakehouse — `SHOW TABLES` + `DESCRIBE TABLE EXTENDED ... AS JSON`.
-   - Source B: direct Unity Catalog `information_schema.tables/columns` (most reliable for comments).
+   - Source B: direct Unity Catalog REST extraction in
+     `notebooks/nb_extract_tables_metadata_from_unity.ipynb`. Each requested
+     table uses `GET /api/2.1/unity-catalog/tables/{full_name}` and can use the
+     Databricks SQL Statement Execution API for `information_schema`.
+     Raw `TableInfo` responses and normalized PK/FK metadata are preserved in
+     the schema-versioned OneLake JSON output.
    - Discovery assist: Fabric MCP `onelake_list-tables` / `onelake_get-table`.
    - Orchestration: local `src/extract` submits the Fabric notebook as an on-demand item job via REST,
      polls the job instance, then downloads the JSON output from OneLake via its REST data plane into

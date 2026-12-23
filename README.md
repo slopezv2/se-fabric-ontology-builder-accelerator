@@ -254,6 +254,34 @@ In Fabric, mark the notebook's parameter cell as a parameter cell before
 running it as a job so `tables_to_extract` and `metadata_file_location` are
 injected by the job request.
 
+### Direct Unity Catalog REST extraction
+
+For complete Databricks-side table metadata, import
+`notebooks/nb_extract_tables_metadata_from_unity.ipynb` into a Fabric
+workspace. Its parameter cell accepts:
+
+- `tables_to_extract`: comma-separated `schema.table` names. Three-part
+  `catalog.schema.table` names are accepted when they match
+  `unity_catalog_name`.
+- `workspace_url` and `unity_catalog_name`.
+- `onelake_output_path`: a `Files/...`, `/lakehouse/default/Files/...`, or
+  absolute `abfss://...` path.
+- A direct `databricks_token` for an interactive test, an existing short-lived
+  token in Key Vault, or `entra_tenant_id`, `entra_client_id`, and
+  `entra_client_secret_name` to generate a Databricks Entra token with the
+  OAuth client-credentials flow. The client secret is retrieved from the
+  configured Key Vault. `notebookutils.credentials.getToken()` does not expose
+  a Databricks/Unity Catalog audience, so this notebook does not use it for
+  Databricks authentication.
+- `databricks_warehouse_id` and the optional `information_schema_views` list
+  for SQL-based enrichment.
+
+The notebook preserves raw Unity Catalog `TableInfo` responses and also emits
+normalized `tables`, `columns`, `primary_key`, and top-level `foreign_keys`
+for the ontology generator. Optional metadata errors are recorded explicitly;
+set `strict_information_schema` to `True` to fail instead of writing a
+partial enrichment.
+
 ## Fabric REST API token
 
 For local development, sign in with the Azure CLI and print a short-lived
