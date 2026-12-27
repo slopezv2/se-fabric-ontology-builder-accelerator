@@ -264,8 +264,9 @@ workspace. Its parameter cell accepts:
   `catalog.schema.table` names are accepted when they match
   `unity_catalog_name`.
 - `workspace_url` and `unity_catalog_name`.
-- `onelake_output_path`: a `Files/...`, `/lakehouse/default/Files/...`, or
-  absolute `abfss://...` path.
+- `onelake_output_path`: the standard Fabric Spark default-Lakehouse form
+  `Files/<folder>/<file>.json`. Legacy `/lakehouse/default/Files/...` values
+  are normalized to this form.
 - A direct `databricks_token` for an interactive test, an existing short-lived
   token in Key Vault, or `entra_tenant_id`, `entra_client_id`, and
   `entra_client_secret_name` to generate a Databricks Entra token with the
